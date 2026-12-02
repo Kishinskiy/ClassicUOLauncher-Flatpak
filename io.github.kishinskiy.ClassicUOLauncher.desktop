@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=ClassicUO Launcher
+Comment=Manage profiles and launch ClassicUO
+Exec=ClassicUOLauncher
+Icon=io.github.kishinskiy.ClassicUOLauncher
+Terminal=false
+Type=Application
+Categories=Game;RolePlaying;
+Keywords=Ultima;Online;UO;ClassicUO;Launcher;
+StartupNotify=true

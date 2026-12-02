@@ -1,0 +1,66 @@
+app-id: io.github.kishinskiy.ClassicUOLauncher
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+command: ClassicUOLauncher
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # Allow the user to select their own UO directory and other files.
+  - --filesystem=home
+  # Workaround for WebKitGTK/Wayland protocol errors (blank window / Gdk-Message: Error 71).
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+modules:
+  - name: classicuo-launcher
+    buildsystem: simple
+    build-commands:
+      # The real launcher stays read-only in /app.
+      - install -Dm755 ClassicUOLauncher /app/lib/classicuo-launcher/ClassicUOLauncher
+
+      # The command runs the launcher from a writable copy. This lets the launcher
+      # download ClassicUO next to itself into the app's data directory.
+      - install -Dm755 classicuo-launcher.sh /app/bin/ClassicUOLauncher
+      - install -Dm644 io.github.kishinskiy.ClassicUOLauncher.desktop /app/share/applications/io.github.kishinskiy.ClassicUOLauncher.desktop
+      - install -Dm644 io.github.kishinskiy.ClassicUOLauncher.metainfo.xml /app/share/metainfo/io.github.kishinskiy.ClassicUOLauncher.metainfo.xml
+      - install -Dm644 io.github.kishinskiy.ClassicUOLauncher.png /app/share/icons/hicolor/512x512/apps/io.github.kishinskiy.ClassicUOLauncher.png
+
+      # RazorEnhanced is copied to the writable data directory on first launch,
+      # because it needs to write its Config/Profiles/Scripts.
+      - mkdir -p RazorEnhanced
+      - unzip -q -o RazorEnhanced.zip -d RazorEnhanced
+      - mkdir -p /app/share/classicuo-launcher
+      - cp -a RazorEnhanced /app/share/classicuo-launcher/RazorEnhanced
+
+    sources:
+      # Official ClassicUO Launcher Linux x86_64 build.
+      - type: file
+        url: https://raw.githubusercontent.com/ClassicUO/deploy/main/launcher/linux-x64/ClassicUOLauncher
+        sha256: 2c17ae329001209079056deb3f4d2eda55148ebc31bf89809b6766d5faf3226d
+        dest-filename: ClassicUOLauncher
+
+      # Official RazorEnhanced release archive.
+      - type: file
+        url: https://github.com/UltimaTools/RazorEnhanced/releases/download/v1.0.0.15/RazorEnhanced-1.0.0.15.zip
+        sha256: c2ea3225b89886a7795beff0fff7ca475ad0452e2c86078fbba07660272e1986
+        dest-filename: RazorEnhanced.zip
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/UltimaTools/RazorEnhanced/releases/latest
+          tag-query: .tag_name
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "RazorEnhanced-" + $version + ".zip") | .browser_download_url
+
+      - type: file
+        path: classicuo-launcher.sh
+      - type: file
+        path: io.github.kishinskiy.ClassicUOLauncher.desktop
+      - type: file
+        path: io.github.kishinskiy.ClassicUOLauncher.metainfo.xml
+      - type: file
+        path: io.github.kishinskiy.ClassicUOLauncher.png

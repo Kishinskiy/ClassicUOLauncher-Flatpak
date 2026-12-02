@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.kishinskiy.ClassicUOLauncher</id>
+  <name>ClassicUO Launcher</name>
+  <summary>Manage profiles and launch ClassicUO</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>BSD-2-Clause AND GPL-3.0-or-later</project_license>
+  <description>
+    <p>
+      ClassicUO Launcher manages ClassicUO profiles, keeps the game client up to date
+      and launches Ultima Online.
+    </p>
+    <p>
+      This Flatpak bundles the ClassicUO Launcher and RazorEnhanced. The ClassicUO
+      client is downloaded by the launcher on first use. Ultima Online game data and
+      user profiles are not included and must be provided by the user.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.kishinskiy.ClassicUOLauncher.desktop</launchable>
+  <url type="homepage">https://github.com/Kishinskiy/ClassicUOLauncher-Flatpak</url>
+  <url type="bugtracker">https://github.com/Kishinskiy/ClassicUOLauncher-Flatpak/issues</url>
+  <url type="vcs-browser">https://github.com/Kishinskiy/ClassicUOLauncher-Flatpak</url>
+  <developer id="io.github.kishinskiy">
+    <name>Kishinskiy</name>
+  </developer>
+  <categories>
+    <category>Game</category>
+  </categories>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/Kishinskiy/ClassicUOLauncher-Flatpak/main/screenshots/launcher.png</image>
+      <caption>ClassicUO Launcher main window</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-10-08"/>
+  </releases>
+</component>
