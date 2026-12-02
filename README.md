@@ -22,7 +22,9 @@ Not included:
 
 ## Install from a release
 
-Download `ClassicUOLauncher.flatpak` from the releases page and install it:
+Download `ClassicUOLauncher.flatpak` from the
+[latest release](https://github.com/Kishinskiy/ClassicUOLauncher-Flatpak/releases/latest)
+and install it:
 
 ```bash
 flatpak install --user --reinstall ./ClassicUOLauncher.flatpak

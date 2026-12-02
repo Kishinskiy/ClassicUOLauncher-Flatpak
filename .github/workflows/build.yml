@@ -34,3 +34,26 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ClassicUOLauncher.flatpak
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            ## ClassicUO Launcher Flatpak
+
+            Prebuilt Flatpak bundle for `io.github.kishinskiy.ClassicUOLauncher`.
+
+            ### Install
+
+            ```bash
+            flatpak install --user --reinstall ./ClassicUOLauncher.flatpak
+            flatpak run io.github.kishinskiy.ClassicUOLauncher
+            ```
+
+            Requires `org.gnome.Platform//49`:
+
+            ```bash
+            flatpak install flathub org.gnome.Platform//49
+            ```
+
+            The ClassicUO client, Ultima Online game files and user profiles are
+            **not** included: the launcher downloads the client and the user
+            provides the game data.
